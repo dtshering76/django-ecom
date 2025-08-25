@@ -1,0 +1,48 @@
+{% extends "store/base.html" %}
+{% block content %}
+        <!-- Header-->
+        <header class="bg-dark py-5">
+            <div class="container px-4 px-lg-5 my-5">
+                <div class="text-center text-white">
+                    <h1 class="display-4 fw-bolder">Welcome to Cart Summary</h1>
+                    <p class="lead fw-normal text-white-50 mb-0">Cart page</p>
+                </div>
+            </div>
+        </header>
+        <br><br>
+        <div class="container">
+            {% if products %}
+        {% for product in products %}
+        
+        <div class="card mb-3">
+                <center>
+      <div class="row g-0">
+        <div class="col-md-4">
+          <img src="{{product.image.url}}" class="img-fluid rounded-start" alt="...">
+        </div>
+        <div class="col-md-8">
+          <div class="card-body">
+            <h5 class="card-title">{{product.name}}</h5>
+            <p class="card-text">{{product.description}}.</p>
+            {% if product.is_sale %}
+            <p class="card-text"><strike>${{product.price}}</strike> &nbsp; ${{product.sale_price}}</p>
+            {% else %}
+            <p class="card-text">${{product.price}}</p>
+            {% endif %}
+
+            <a href="{% url 'home' %}" class="btn btn-secondary">Home</a>
+            
+          
+    </div>
+        </center>
+  </div>
+        
+        {% endfor %}
+        {% else %}
+        <h3>Your cart is empty</h3>
+        {% endif %}
+        <br><br><br><br><br><br> <br><br><br><br><br><br>
+        </div>
+        
+        
+{% endblock content %}
